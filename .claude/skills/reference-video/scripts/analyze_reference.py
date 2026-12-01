@@ -130,9 +130,10 @@ def detect_gradual(luma, histd, cuts, fps):
                 elif sign > 0 and end_l > 230:
                     kind = "fade to white / flash"
                 else:
-                    kind = "exposure/brightness ramp (dissolve or light change)"
-                out.append({"kind": kind, "frames": [i - 1, j], "start_s": round((i - 1) / fps, 3),
-                            "end_s": round(j / fps, 3), "length_s": round((j - i + 2) / fps, 3)})
+                    kind = None  # brightness change from a camera move or light, not a transition
+                if kind:
+                        out.append({"kind": kind, "frames": [i - 1, j], "start_s": round((i - 1) / fps, 3),
+                                "end_s": round(j / fps, 3), "length_s": round((j - i + 2) / fps, 3)})
             i = j + 1
         else:
             i += 1
@@ -303,6 +304,11 @@ def main():
         m = re.findall(r"I:\s*(-?[\d.]+) LUFS", r.stderr)
         meta["integrated_loudness_lufs"] = float(m[-1]) if m else None
 
+    cut_kinds = []
+    calm = float(np.median(energy)) or 1e-6
+    for c in cuts:
+        around = np.concatenate([energy[max(1, c - 3):c], energy[c + 1:c + 4]])
+        cut_kinds.append("whip (motion-blurred move)" if len(around) and np.median(around) > 4 * calm else "hard cut")
     bounds = [0] + cuts + [len(frames)]
     shots = []
     for s in range(len(bounds) - 1):
@@ -331,6 +337,7 @@ def main():
             "mean_motion_energy": round(float(seg.mean()) if len(seg) else 0.0, 2),
             "fade": fade,
             "cut_on_audio_onset": bool(near) if s > 0 else None,
+            "enters_by": cut_kinds[s - 1] if s > 0 else "start",
             "palette_mid": palette(frames[mid]),
         })
 
@@ -349,6 +356,10 @@ def main():
         "truncated": truncated,
         "cuts_at_frames": cuts,
         "cuts_at_s": [round(c / fps, 3) for c in cuts],
+        "cut_kinds": cut_kinds,
+        "hard_cuts": cut_kinds.count("hard cut"),
+        "whips": len(cut_kinds) - cut_kinds.count("hard cut"),
+        "still_camera_frames_pct": round(100 * float(np.mean(energy[1:] < 0.6)), 1) if len(energy) > 1 else None,
         "shot_count": len(shots),
         "avg_shot_length_s": round(float(np.mean(lengths)), 3) if lengths else None,
         "gradual_transitions": gradual,
@@ -359,20 +370,23 @@ def main():
     }
     (out / "report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False))
 
+    report_still = report["still_camera_frames_pct"]
     md = [f"# Reference breakdown: {src.name}", "",
           f"{meta['width']}x{meta['height']} · {fps} fps · {meta['duration']} s · {len(frames)} frames"
           + (" (TRUNCATED)" if truncated else ""),
           (f"Loudness: {meta.get('integrated_loudness_lufs')} LUFS" if meta.get("integrated_loudness_lufs") is not None else "Audio: none"),
+          f"Transitions: {cut_kinds.count('hard cut')} hard cut(s), {len(cut_kinds) - cut_kinds.count('hard cut')} whip(s) · "
+          f"still-camera frames: {report_still}%",
           f"Shots: {len(shots)} · avg {report['avg_shot_length_s']} s · audio onsets: {len(onsets)}"
           + (f" · ~{bpm} BPM" if bpm else "")
           + (f" · cuts on onsets: {report['cuts_on_onsets']}/{max(len(shots) - 1, 0)}" if onsets else ""),
           "", *([f"Gradual transitions: " + "; ".join(f"{g['kind']} {g['start_s']}–{g['end_s']}s" for g in gradual), ""] if gradual else []),
-          "| # | frames | start–end (s) | len | motion | fade | on beat | palette |",
-          "|---|---|---|---|---|---|---|---|"]
+          "| # | frames | start–end (s) | len | enters by | motion | fade | on beat | palette |",
+          "|---|---|---|---|---|---|---|---|---|"]
     for s in shots:
         pal = " ".join(p["hex"] for p in s["palette_mid"][:4])
         md.append(f"| {s['shot']} | {s['frames'][0]}–{s['frames'][1]} | {s['start_s']}–{s['end_s']} | "
-                  f"{s['length_s']}s | {s['motion']} | {s['fade'] or ''} | "
+                  f"{s['length_s']}s | {s['enters_by']} | {s['motion']} | {s['fade'] or ''} | "
                   f"{'' if s['cut_on_audio_onset'] is None else ('yes' if s['cut_on_audio_onset'] else 'no')} | {pal} |")
     md += ["", "Files: sheets/ (per-shot contact sheets), keys/ (full-res in/mid/out), cuts/ (±3 frames "
            "around each cut), frames/ (every frame, 480 px), motion.png (black = motion energy, red = cuts, "
