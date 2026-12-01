@@ -6,6 +6,7 @@ mesajda açar söz tapanda Claude-a hansı skill-i yükləməyi deyir. Uzun mesa
 
 | Yaz (az / tr / en / ru) | Nə olur | Skill |
 |---|---|---|
+| `referans`, `nümunə`, `analiz`, `bənzər` | Referans videonu kadr-kadr analiz + orijinal yenidən qurma | `reference-video` |
 | `montaj`, `video`, `reels`, `subtitr`, `kəs` | Video montaj (ffmpeg) | `video-montaj` |
 | `motion`, `animasiya`, `intro`, `outro` | Motion dizayn (Remotion) | `remotion-*` |
 | `ui`, `dizayn`, `sayt`, `landing`, `dashboard` | UI dizayn | `frontend-design` |
@@ -15,7 +16,24 @@ mesajda açar söz tapanda Claude-a hansı skill-i yükləməyi deyir. Uzun mesa
 | `tema`, `rəng`, `palitra`, `font` | Rəng/şrift teması | `theme-factory` |
 | `logo`, `ikon` | Logo (SVG) | `frontend-design` |
 
-Slash komandalar: `/yarat <söz>`, `/montaj`, `/motion`, `/ui`, `/ux`, `/gif`, `/art`, `/tema`, `/logo`.
+Slash komandalar: `/referans <video>`, `/yarat <söz>`, `/montaj`, `/motion`, `/ui`, `/ux`, `/gif`, `/art`, `/tema`, `/logo`.
+
+## Keyfiyyət standartı
+
+Bütün yaradıcı işlər `.claude/CREATIVE_STANDARD.md`-ə tabedir (CLAUDE.md onu yükləyir): hər inputu tam
+araşdır, təxmin yox ölç, nəticəni kadr-kadr yoxla, problemləri təhvil verməzdən əvvəl düzəlt.
+
+## Referans video analizi
+
+`reference-video` skill-i iki skriptlə işləyir:
+
+- `scripts/analyze_reference.py` — hər kadrı açır: kəsimlər (kadr dəqiqliyi ilə), fade-lər, kadr uzunluqları,
+  hərəkət tipi, rəng palitrası, səs ritmi (onset + BPM), hansı kəsimlərin ritmə düşdüyü, LUFS; hər kadr üçün
+  kontakt vərəqləri.
+- `scripts/measure_motion.py` — bir elementi kadr-kadr izləyir və real easing əyrisini tapır
+  (easeOutCubic, spring və s.), mövqe/miqyas və tutma (hold) kadrlarını ölçür.
+
+Hər ikisi məlum cavabı olan test videoları ilə yoxlanılıb (kəsim vaxtları, fade, 120 BPM, easeOutCubic).
 
 ## Mənbələr
 

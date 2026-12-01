@@ -28,3 +28,4 @@ plan.md
 
 # Remotion skills are installed locally by .claude/install-remotion-skills.sh
 .claude/skills/remotion-*/
+__pycache__/

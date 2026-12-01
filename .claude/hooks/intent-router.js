@@ -9,6 +9,13 @@ const MAX_WORDS = 4;
 
 const ROUTES = [
   {
+    id: 'reference',
+    words: ['referans', 'reference', 'ref', 'nümunə', 'numune', 'örnek', 'ornek', 'bənzər', 'benzer',
+      'analiz', 'analyze', 'analyse', 'референс', 'пример'],
+    skills: ['reference-video', 'then remotion-best-practices or video-montaj to build'],
+    intent: 'analyze the reference frame by frame (cuts, timing, easing, type, color, beats) and recreate the technique with original content - never copy',
+  },
+  {
     id: 'video-edit',
     words: ['montaj', 'montage', 'video', 'videyo', 'kəs', 'kes', 'kesim', 'cut', 'trim',
       'reels', 'reel', 'shorts', 'tiktok', 'klip', 'clip', 'subtitr', 'altyazı', 'altyazi',
@@ -103,6 +110,10 @@ function main(raw) {
   for (const r of hits) {
     lines.push(`- ${r.id}: ${r.intent}. Load skill(s): ${r.skills.join(', ')}.`);
   }
+  lines.push(
+    'Quality bar: follow .claude/CREATIVE_STANDARD.md - research every input fully, measure instead of guessing, ' +
+      'verify the result frame by frame / at real sizes, and fix problems before handing over.',
+  );
   lines.push(
     'Load the first matching skill with the Skill tool before doing anything else. ' +
       'If the request is missing one essential input (the source file, the text, the size), ' +

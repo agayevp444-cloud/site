@@ -67,3 +67,8 @@ whether it is generated.
 | `i18n/zh-Hans/` | Optional full mirror of `content/`, plus interface strings |
 | `scripts/` | Drift checks, fence check, and the llms.txt generator |
 | `static/llms.txt` | Hand-curated English index. The Chinese index, `llms-full.txt`, `llms-small.txt`, and the `.md` page twins are generated post-build by `scripts/generate-llms.js` |
+
+## Creative work (video, motion, UI/UX, design)
+
+Follow @.claude/CREATIVE_STANDARD.md. One-word requests are routed to skills by
+`.claude/hooks/intent-router.js`; see `.claude/README.md`.
