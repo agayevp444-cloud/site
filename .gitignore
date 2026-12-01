@@ -25,3 +25,6 @@ i18n/en/
 # Internal strategy notes - keep local, never commit
 recommendations.md
 plan.md
+
+# Remotion skills are installed locally by .claude/install-remotion-skills.sh
+.claude/skills/remotion-*/
