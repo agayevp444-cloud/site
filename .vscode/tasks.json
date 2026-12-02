@@ -1,0 +1,14 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "İLHAM Studio-nu işə sal",
+      "detail": "Studiyanı işə salır (və ya artıq işləyirsə, ünvanını göstərir)",
+      "type": "shell",
+      "command": "bash ai-production-office/scripts/codespace-studio.sh",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated", "focus": false, "clear": true }
+    }
+  ]
+}
