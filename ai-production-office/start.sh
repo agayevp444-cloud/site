@@ -34,7 +34,10 @@ backend/.venv/bin/pip install -q -r backend/requirements.txt
 
 # API açarı yoxdursa, onu ekranda göstərmədən soruşub .env faylına yazırıq.
 # (Mühitdə ANTHROPIC_API_KEY artıq varsa - məsələn Codespaces secret - soruşmuruq.)
-if [ "$MODE" != "--install-only" ] && [ -z "${ANTHROPIC_API_KEY:-}" ] && ! grep -qE '^ANTHROPIC_API_KEY=.+' backend/.env; then
+# Terminal yoxdursa (Codespaces özü işə salanda), soruşmadan davam edirik: interfeys açarın olmadığını göstərəcək.
+if [ "$MODE" != "--install-only" ] && [ -z "${ANTHROPIC_API_KEY:-}" ] && ! grep -qE '^ANTHROPIC_API_KEY=.+' backend/.env && [ ! -t 0 ]; then
+  echo "⚠ ANTHROPIC_API_KEY yoxdur. Codespaces secret kimi əlavə edin və ya ./start.sh terminalda işə salın."
+elif [ "$MODE" != "--install-only" ] && [ -z "${ANTHROPIC_API_KEY:-}" ] && ! grep -qE '^ANTHROPIC_API_KEY=.+' backend/.env; then
   echo ""
   echo "🔑 Anthropic API açarınızı yapışdırın (https://console.anthropic.com → API Keys)."
   echo "   Yazdığınız simvollar ekranda görünməyəcək. Sonra Enter basın:"

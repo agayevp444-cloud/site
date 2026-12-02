@@ -5,10 +5,17 @@
     "ghcr.io/devcontainers/features/node:1": { "version": "22" }
   },
   "hostRequirements": { "cpus": 2 },
+  "secrets": {
+    "ANTHROPIC_API_KEY": {
+      "description": "Anthropic API açarı (platform.claude.com → API Keys). İLHAM Studio agentləri bununla işləyir.",
+      "documentationUrl": "https://platform.claude.com/settings/keys"
+    }
+  },
   "postCreateCommand": "sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; cd ai-production-office && ./start.sh --install-only",
+  "postStartCommand": "cd ai-production-office && setsid nohup ./start.sh --cloud </dev/null >/tmp/ilham-studio.log 2>&1 &",
   "forwardPorts": [8000],
   "portsAttributes": {
-    "8000": { "label": "İLHAM Studio", "onAutoForward": "openBrowser" }
+    "8000": { "label": "İLHAM Studio", "onAutoForward": "notify" }
   },
   "customizations": {
     "codespaces": { "openFiles": ["ai-production-office/README.md"] }
