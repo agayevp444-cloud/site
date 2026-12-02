@@ -46,6 +46,7 @@ class Settings:
     )
     workspace_dir: Path = field(default_factory=lambda: _path("WORKSPACE_DIR", "./workspace"))
     frontend_origin: str = field(default_factory=lambda: os.getenv("FRONTEND_ORIGIN") or "http://localhost:3000")
+    frontend_dist: Path = field(default_factory=lambda: _path("FRONTEND_DIST", "../frontend/out"))
 
     @property
     def api_key_configured(self) -> bool:

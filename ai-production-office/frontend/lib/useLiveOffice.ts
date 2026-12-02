@@ -1,6 +1,6 @@
 "use client";
 import { useEffect } from "react";
-import { api, WS_URL } from "./api";
+import { api, wsUrl } from "./api";
 import { useOffice } from "./store";
 import type { OfficeState } from "./types";
 
@@ -14,7 +14,7 @@ export function useLiveOffice() {
     const { load, apply, setConnected } = useOffice.getState();
 
     const connect = () => {
-      ws = new WebSocket(WS_URL);
+      ws = new WebSocket(wsUrl());
       ws.onopen = async () => {
         setConnected(true);
         try {

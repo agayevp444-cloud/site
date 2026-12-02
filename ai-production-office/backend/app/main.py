@@ -381,3 +381,13 @@ async def ws_endpoint(ws: WebSocket) -> None:
         pass
     finally:
         await hub.disconnect(ws)
+
+
+# ---------------------------------------------------------------- built frontend (cloud mode)
+# When the frontend has been exported (`./start.sh --cloud`), the backend serves it too, so the
+# whole studio runs on one port - which is what GitHub Codespaces and phones need.
+_FRONTEND_DIST = settings.frontend_dist
+if _FRONTEND_DIST.is_dir():
+    from fastapi.staticfiles import StaticFiles
+
+    app.mount("/", StaticFiles(directory=_FRONTEND_DIST, html=True), name="frontend")

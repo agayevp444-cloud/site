@@ -72,14 +72,16 @@ export default function OfficeScene() {
   const employees = useMemo(() => Object.values(employeesMap), [employeesMap]);
   const spots = useMemo(() => assignSpots(employees), [employees]);
   const low = useMemo(() => lowQuality(), []);
+  // Fit the whole floor on narrow (phone) screens; 33 is the desktop framing.
+  const zoom = useMemo(() => (typeof window === "undefined" ? 33 : Math.max(11, Math.min(33, window.innerWidth / 34))), []);
 
   return (
     <Canvas shadows={!low} dpr={low ? 1 : [1, 2]}
       gl={{ antialias: true, alpha: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}
       onPointerMissed={() => select(null)}>
-      <OrthographicCamera makeDefault position={[26, 25, 26]} zoom={33} near={-100} far={300} />
+      <OrthographicCamera makeDefault position={[26, 25, 26]} zoom={zoom} near={-100} far={300} />
       <OrbitControls target={[0, 0, 0]} enableDamping maxPolarAngle={Math.PI / 2.6} minPolarAngle={Math.PI / 6}
-        minZoom={18} maxZoom={110} />
+        minZoom={8} maxZoom={110} />
       <ambientLight intensity={0.55} color="#ffffff" />
       <hemisphereLight args={["#ffffff", "#b8b2a8", 0.9]} />
       <directionalLight position={[16, 26, 12]} intensity={2.1} color="#fffaf2" castShadow

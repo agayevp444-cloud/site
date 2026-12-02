@@ -22,12 +22,12 @@ export function TopBar() {
 
   return (
     <>
-      <div className="panel absolute left-3 right-3 top-3 z-40 flex items-center gap-3 px-4 py-2">
-        <div className="flex items-center gap-2">
+      <div className="panel absolute left-3 right-3 top-3 z-40 flex items-center gap-2 px-3 py-2 sm:gap-3 sm:px-4">
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
           <div className="flex h-7 w-7 items-center justify-center rounded-md bg-gradient-to-br from-sky-200 via-fuchsia-200 to-amber-200 text-sm font-black text-black">✦</div>
           <div className="leading-tight">
-            <div className="text-sm font-black tracking-[0.2em] text-white">{STUDIO_NAME}<span className="ml-1.5 text-[10px] font-semibold tracking-normal text-white/50">Studio</span></div>
-            <div className="text-[10px] text-white/40">{health?.model ?? "…"} · {connected ? "canlı" : "yenidən qoşulur…"}</div>
+            <div className="text-sm font-black tracking-[0.08em] text-white sm:tracking-[0.2em]">{STUDIO_NAME}<span className="ml-1.5 hidden text-[10px] font-semibold tracking-normal text-white/50 sm:inline">Studio</span></div>
+            <div className="hidden text-[10px] text-white/40 sm:block">{health?.model ?? "…"} · {connected ? "canlı" : "yenidən qoşulur…"}</div>
           </div>
           <span className={`ml-1 h-2 w-2 rounded-full ${connected ? "bg-emerald-400 shadow-[0_0_8px_#34d399]" : "bg-red-500"}`} />
         </div>
@@ -39,15 +39,15 @@ export function TopBar() {
           ))}
         </div>
         {health && !health.api_key_configured && (
-          <span className="rounded bg-red-500/20 px-2 py-1 text-[10px] font-semibold text-red-300">ANTHROPIC_API_KEY təyin edilməyib — agentlər xəta verəcək</span>
+          <span title="ANTHROPIC_API_KEY təyin edilməyib — agentlər xəta verəcək" className="rounded bg-red-500/20 px-2 py-1 text-[10px] font-semibold text-red-300"><span className="whitespace-nowrap sm:hidden">⚠ Açar</span><span className="hidden sm:inline">ANTHROPIC_API_KEY təyin edilməyib — agentlər xəta verəcək</span></span>
         )}
-        <div className="ml-auto flex items-center gap-2">
-          <button onClick={() => setModal("usage")} className="rounded-md bg-white/5 px-3 py-1 text-right hover:bg-white/10">
-            <div className="text-[9px] uppercase tracking-wider text-white/40">API istifadəsi</div>
-            <div className="text-xs font-semibold text-white">{fmtUsd(usage?.cost_usd ?? 0)} · {usage?.calls ?? 0} sorğu</div>
+        <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+          <button onClick={() => setModal("usage")} className="rounded-md bg-white/5 px-2 py-1 text-right hover:bg-white/10 sm:px-3">
+            <div className="hidden text-[9px] uppercase tracking-wider text-white/40 sm:block">API istifadəsi</div>
+            <div className="text-xs font-semibold text-white">{fmtUsd(usage?.cost_usd ?? 0)}<span className="hidden sm:inline"> · </span><span className="hidden sm:inline">{usage?.calls ?? 0} sorğu</span></div>
           </button>
-          <Button onClick={() => setModal("hire")}>+ İşə götür</Button>
-          <Button variant="primary" onClick={() => setModal("project")}>+ Yeni layihə</Button>
+          <Button onClick={() => setModal("hire")}><span className="sm:hidden">+👤</span><span className="hidden sm:inline">+ İşə götür</span></Button>
+          <Button variant="primary" onClick={() => setModal("project")}><span className="whitespace-nowrap sm:hidden">+ Layihə</span><span className="hidden sm:inline">+ Yeni layihə</span></Button>
         </div>
       </div>
       {modal === "project" && <NewProject onClose={() => setModal(null)} />}

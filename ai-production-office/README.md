@@ -59,6 +59,25 @@ Açarı dəyişmək lazım olsa, `backend/.env` faylını silin və skripti yeni
 
 Dayandırmaq üçün terminalda `Ctrl + C` basın.
 
+### Kompüter yoxdursa: telefondan (GitHub Codespaces)
+
+Studiya GitHub-un pulsuz bulud kompüterində işləyir, siz isə onu telefonun brauzerində açırsınız.
+
+1. Telefonun brauzerində (Safari/Chrome) bu linki açın və GitHub hesabınızla daxil olun:
+   **https://codespaces.new/agayevp444-cloud/site?ref=claude/hopeful-ramanujan-llf5pv**
+2. **Create codespace** düyməsini basın. Hazırlıq 3–6 dəqiqə çəkir: Python, Node və bütün paketlər avtomatik quraşdırılır.
+3. Açılan redaktorun aşağısındakı **Terminal**-a bunu yazın:
+   ```bash
+   cd ai-production-office && ./start.sh --cloud
+   ```
+4. API açarını yapışdırıb Enter basın (açar görünmür, bu normaldır).
+5. Aşağıda **PORTS** bölməsində **8000 (İLHAM Studio)** sətrinin yanındakı 🌐 düyməsini basın. Studiya yeni tabda açılır.
+
+Telefonda 3D avtomatik yüngül rejimdə işləyir. Ofisi iki barmaqla böyüdüb-kiçiltmək və bir barmaqla fırlatmaq olar. Aşağıdakı **📋 Tapşırıqlar** və **💬 Lent** düymələri panelləri açır.
+
+> GitHub hər ay pulsuz Codespaces saatı verir. İstifadə etmədikdə codespace təxminən 30 dəqiqədən sonra özü dayanır.
+> Növbəti dəfə https://github.com/codespaces ünvanından həmin codespace-i açın və yalnız 3-cü addımı təkrarlayın.
+
 ### Əl ilə quraşdırma
 
 ```bash

@@ -8,7 +8,7 @@ export function Roster() {
   const select = useOffice((s) => s.select);
   const list = Object.values(employees).sort((a, b) => a.desk - b.desk);
   return (
-    <div className="panel pointer-events-auto flex gap-1.5 overflow-x-auto p-1.5">
+    <div className="panel pointer-events-auto flex max-w-full gap-1.5 overflow-x-auto p-1.5">
       {list.map((e) => {
         const m = STATUS_META[e.presence.status];
         return (
