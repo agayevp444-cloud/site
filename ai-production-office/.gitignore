@@ -10,3 +10,4 @@ frontend/.env.local
 frontend/next-env.d.ts
 frontend/tsconfig.tsbuildinfo
 frontend/out/
+studio-log.txt
